@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>People - Research Group</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Work Sans', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #fafafa;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background-color: #fff;
+            border-bottom: 1px solid #e0e0e0;
+            padding: 30px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #1a5490 0%, #2d7ab8 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            color: white;
+            font-weight: 600;
+            font-family: 'Crimson Pro', serif;
+            text-decoration: none;
+            transition: transform 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .site-title {
+            font-family: 'Crimson Pro', serif;
+            font-size: 28px;
+            font-weight: 600;
+            color: #1a5490;
+            text-decoration: none;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #555;
+            font-size: 15px;
+            font-weight: 500;
+            padding: 8px 0;
+            border-bottom: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: #1a5490;
+            border-bottom-color: #1a5490;
+        }
+
+        main {
+            background-color: #fff;
+            margin: 40px auto;
+            padding: 60px;
+            max-width: 1200px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .page-title {
+            font-family: 'Crimson Pro', serif;
+            font-size: 36px;
+            font-weight: 600;
+            color: #1a5490;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .people-section {
+            margin-bottom: 50px;
+        }
+
+        .section-heading {
+            font-family: 'Crimson Pro', serif;
+            font-size: 26px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 25px;
+        }
+
+        .person-card {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 40px;
+            padding-bottom: 40px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .person-card:last-child {
+            border-bottom: none;
+        }
+
+        .person-photo {
+            width: 180px;
+            height: 180px;
+            background: linear-gradient(135deg, #e0e0e0 0%, #f5f5f5 100%);
+            border-radius: 8px;
+            flex-shrink: 0;
+            overflow: hidden;
+        }
+
+        .person-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .person-info h3 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 22px;
+            font-weight: 600;
+            color: #1a5490;
+            margin-bottom: 8px;
+        }
+
+        .person-title {
+            font-size: 15px;
+            color: #666;
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+
+        .person-info p {
+            font-size: 15px;
+            line-height: 1.7;
+            color: #444;
+            margin-bottom: 12px;
+        }
+
+        .person-links {
+            margin-top: 15px;
+        }
+
+        .person-links a {
+            display: inline-block;
+            margin-right: 15px;
+            color: #1a5490;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .person-links a:hover {
+            color: #2d7ab8;
+            text-decoration: underline;
+        }
+
+        footer {
+            background-color: #fff;
+            border-top: 1px solid #e0e0e0;
+            padding: 30px 0;
+            text-align: center;
+            color: #777;
+            font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            main {
+                padding: 40px 30px;
+                margin: 20px;
+            }
+
+            .person-card {
+                flex-direction: column;
+            }
+
+            .person-photo {
+                width: 150px;
+                height: 150px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            main {
+                padding: 30px 20px;
+                margin: 20px 10px;
+            }
+
+            .page-title {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo-section">
+                    <a href="./index.html" class="logo">RG</a>
+                    <a href="./index.html" class="site-title">Research Group Name</a>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="./people.html" class="active">People</a></li>
+                        <li><a href="./research.html">Research Areas</a></li>
+                        <li><a href="./publications.html">Publications</a></li>
+                        <li><a href="./teaching.html">Teaching</a></li>
+                        <li><a href="./positions.html">Open Positions</a></li>
+                        <li><a href="./news.html">Lab News</a></li>
+                        <li><a href="./contact.html">Contact</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <h1 class="page-title">People</h1>
+
+            <section class="people-section">
+                <h2 class="section-heading">Principal Investigator</h2>
+                
+                <div class="person-card">
+                    <div class="person-photo">
+                        <!-- Add professor photo here -->
+                    </div>
+                    <div class="person-info">
+                        <h3>Professor Name</h3>
+                        <p class="person-title">Professor, Department Name</p>
+                        <p>
+                            <strong>Education:</strong> PhD, University Name (Year); MS, University Name (Year); BS, University Name (Year)
+                        </p>
+                        <p>
+                            <strong>Research Interests:</strong> Topic 1, Topic 2, Topic 3, Topic 4
+                        </p>
+                        <p>
+                            Brief bio describing research background, major contributions, and current focus areas.
+                        </p>
+                        <div class="person-links">
+                            <a href="mailto:email@university.edu">Email</a>
+                            <a href="#">Google Scholar</a>
+                            <a href="#">ResearchGate</a>
+                            <a href="#">CV</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="people-section">
+                <h2 class="section-heading">PhD Students</h2>
+                
+                <div class="person-card">
+                    <div class="person-photo">
+                        <!-- Add student photo here -->
+                    </div>
+                    <div class="person-info">
+                        <h3>Student Name</h3>
+                        <p class="person-title">PhD Candidate (Year started)</p>
+                        <p>
+                            <strong>Research Focus:</strong> Brief description of thesis topic and research interests.
+                        </p>
+                        <p>
+                            <strong>Education:</strong> MS, University Name (Year); BS, University Name (Year)
+                        </p>
+                        <div class="person-links">
+                            <a href="mailto:email@university.edu">Email</a>
+                            <a href="#">Website</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Add more PhD students as needed -->
+            </section>
+
+            <section class="people-section">
+                <h2 class="section-heading">Master's Students</h2>
+                
+                <div class="person-card">
+                    <div class="person-photo">
+                        <!-- Add student photo here -->
+                    </div>
+                    <div class="person-info">
+                        <h3>Student Name</h3>
+                        <p class="person-title">Master's Student (Year started)</p>
+                        <p>
+                            <strong>Research Focus:</strong> Brief description of research project and interests.
+                        </p>
+                        <div class="person-links">
+                            <a href="mailto:email@university.edu">Email</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Add more Master's students as needed -->
+            </section>
+
+            <section class="people-section">
+                <h2 class="section-heading">Alumni</h2>
+                
+                <div class="person-card">
+                    <div class="person-photo">
+                        <!-- Add alumni photo here -->
+                    </div>
+                    <div class="person-info">
+                        <h3>Alumni Name</h3>
+                        <p class="person-title">PhD, Year | Current Position: Title at Organization</p>
+                        <p>
+                            <strong>Thesis:</strong> Thesis title
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Add more alumni as needed -->
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; Professor Name - 2025</p>
+        </div>
+    </footer>
+</body>
+</html>
